@@ -5,8 +5,8 @@ const header = document.getElementById("siteHeader");
 const menuToggle = document.getElementById("menuToggle");
 const siteNav = document.getElementById("siteNav");
 const navTrack = document.getElementById("navTrack");
-const navIndicator = navTrack.querySelector(".nav-indicator");
-const navLinks = Array.from(navTrack.querySelectorAll("a"));
+const navIndicator = navTrack?.querySelector(".nav-indicator");
+const navLinks = Array.from(navTrack?.querySelectorAll("a") ?? []);
 const typeTarget = document.getElementById("typeTarget");
 const cursorGlow = document.querySelector(".cursor-glow");
 
@@ -15,9 +15,8 @@ const desktopQuery = window.matchMedia("(min-width: 901px)");
 
 /* ------------------------------------------------------------
    Reveal on scroll
-   The "js" class is added in <head>, so content is only hidden when
-   this script can actually reveal it. Runs first so a later error
-   can never leave content invisible.
+   Content stays visible by default. The "js" class is added only
+   after this reveal system has been initialized successfully.
 ------------------------------------------------------------ */
 function showReveal(el) {
   el.classList.add("is-visible");
@@ -52,6 +51,9 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach(showReveal);
   document.querySelectorAll("main > section").forEach((section) => section.classList.add("is-inview"));
 }
+
+// Enable reveal-only CSS after the reveal system is ready.
+root.classList.add("js");
 
 /* ------------------------------------------------------------
    Hero typing line
@@ -211,11 +213,23 @@ if (document.fonts && document.fonts.ready) {
 /* ------------------------------------------------------------
    Mobile menu
 ------------------------------------------------------------ */
+let savedBodyOverflow = "";
+
 function setMenu(open, returnFocus = false) {
+  const wasOpen = siteNav.classList.contains("is-open");
+
   siteNav.classList.toggle("is-open", open);
   header.classList.toggle("menu-open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+
+  if (open && !wasOpen) {
+    savedBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+  } else if (!open && wasOpen) {
+    document.body.style.overflow = savedBodyOverflow;
+    savedBodyOverflow = "";
+  }
 
   if (!open && returnFocus) menuToggle.focus();
 }
@@ -225,7 +239,7 @@ menuToggle.addEventListener("click", () => {
 });
 
 siteNav.addEventListener("click", (event) => {
-  if (event.target.closest("a")) setMenu(false);
+  if (event.target.closest("a")) setMenu(false, true);
 });
 
 document.addEventListener("keydown", (event) => {
@@ -236,7 +250,7 @@ document.addEventListener("keydown", (event) => {
 
 document.addEventListener("pointerdown", (event) => {
   if (siteNav.classList.contains("is-open") && !header.contains(event.target)) {
-    setMenu(false);
+    setMenu(false, true);
   }
 });
 

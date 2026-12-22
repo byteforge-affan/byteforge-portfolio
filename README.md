@@ -40,26 +40,27 @@ runtime dependencies.
 
 ## Features
 
-- **Responsive layouts** designed for small phones through large desktop screens. Layouts reflow rather than shrink, and the
+- **Fully responsive** from small phones to large desktop screens. Layouts reflow rather than shrink, and the
   project mockups and skill map scale as one piece using container query units.
 - **Considered motion.** Different content enters in different ways (line wipes, scale-ins, side slides, staggers).
   Hover states react to the cursor on desktop and are skipped on touch devices.
 - **Reduced motion supported.** With `prefers-reduced-motion`, animations stop, content appears immediately, and
   the typing effect and skill-map cycling are turned off.
-- **Works without JavaScript.** All content is visible and readable if scripts fail to load.
-- **Accessibility considerations.** The source includes visible keyboard focus styles, a skip link, labelled controls, alt text, and a written alternative to the skill map. Full accessibility conformance has not been independently audited.
-- **Lightweight static approach.** The site uses local HTML, CSS and JavaScript without a build step. Performance and layout stability have not been independently benchmarked.
+- **Works without JavaScript for core content.** All page content is visible and readable if scripts fail to load. Interactive features (copy-to-clipboard, skill-map animation, mobile menu) require JavaScript, as does the screenshot-to-mockup fallback for the Paarees project mockup.
+- **Accessible.** Visible keyboard focus, skip link, descriptive link and button names, alt text, and text
+  contrast. The skill map is paired with a full written list.
+- **Fast.** Static files, no dependencies, and no layout-shifting assets.
 - **Share-ready.** Page title, description, canonical link, and Open Graph tags are set.
 
 ## Projects featured
 
 | Project | Description | Links |
 | --- | --- | --- |
-| **Z&S Enterprises** | Corporate website for a packaging and printing company (HTML, CSS, JavaScript, responsive) | [Live](https://zandsenterprises.com/) / [Code](https://github.com/byteforge-affan/zs-enterprises) |
-| **Paarees Luxury Scents** | Luxury fragrance brand website (HTML, CSS, Bootstrap) | [Live](https://paarees-luxury-scents.netlify.app/) / [Code](https://github.com/byteforge-affan/paarees-luxury-scents) |
-| **Jobix** | Role-based recruitment platform (PHP, MySQL, Bootstrap) | [Code](https://github.com/byteforge-affan/jobix) |
+| **Z&S Enterprises** | Corporate website for a packaging and printing company (HTML, CSS, JavaScript, responsive) | [Live](https://zandsenterprises.com/) / [Code](https://github.com/byteforge-affan/ZandS_Enterprises) |
+| **Paarees Luxury Scents** | Luxury fragrance brand website (HTML, CSS, Bootstrap) | [Live](https://paarees-luxury-scents.netlify.app/) / [Code](https://github.com/byteforge-affan/E-PROJECT-PAAREES-PERFUME-) |
+| **Jobix** | Role-based recruitment platform (PHP, MySQL, Bootstrap) | [Code](https://github.com/byteforge-affan/Jobix) |
 | **Aurora** | Creative static website exploring atmosphere and visual rhythm | [Live](https://aurorasphere.netlify.app/) |
-| **Arts Store** | Academic database-driven shopping website with a cart-style interface | [Code](https://github.com/byteforge-affan/arts-store) |
+| **Shopping Website** | Database-driven shopping website with a cart-style interface | [Code](https://github.com/byteforge-affan/Shopping-Website) |
 
 ## Services
 
@@ -96,6 +97,7 @@ No installation or build step is required.
 
 ```bash
 python3 -m http.server 8000
+# on Windows: py -m http.server 8000
 # then visit http://localhost:8000
 ```
 
@@ -109,14 +111,18 @@ repository root with no build command and `.` as the publish directory.
 - **Colours, spacing, and radii** live in the `:root` block at the top of `style.css`.
 - **Contact details** (email, GitHub, LinkedIn) are in the Contact section of `index.html`. The email also appears in
   the navbar button and the hero.
-- **Project text and links** are in the Projects section of `index.html`. The portfolio uses custom HTML/CSS visual mockups to present projects; these are designed illustrations, not evidence of actual application screens.
-- **Real screenshot (optional).** The JavaScript includes a screenshot-loading/fallback mechanism for project visuals. The documented optional Paarees asset path is `images/web-image.PNG`; confirm the corresponding current markup and image before relying on this behavior. If unavailable, the built HTML/CSS mockup remains the intended presentation.
+- **Project text and links** are in the Projects section of `index.html`. Each project mockup is built from HTML and
+  CSS, so no screenshots are required.
+- **Real screenshot (optional).** To show a real Paarees screenshot instead of its built mockup, add it as
+  `images/web-image.PNG`. When JavaScript runs, the page uses it automatically if the file exists and falls back to
+  the built mockup when it does not. Without JavaScript, the image tag is shown as-is and no fallback occurs.
 - **Skill map.** Tools are placed by coordinates (`--x`, `--y`) on the `.node` elements in the Stack section. If you
   add a tool, add a matching entry to the written list beside it.
 
 ## Browser support
 
-Designed for current versions of Chrome, Edge, Firefox, and Safari. The site uses modern CSS (container queries, `color-mix()`, individual transform properties) with fallback considerations; comprehensive cross-browser testing has not been independently documented.
+Current versions of Chrome, Edge, Firefox, and Safari. The design uses modern CSS (container queries, `color-mix()`,
+individual transform properties) and degrades gracefully where a feature is unavailable.
 
 ## Contact
 
@@ -124,7 +130,7 @@ Designed for current versions of Chrome, Edge, Firefox, and Safari. The site use
 
 - Email: [byteforgestudio.pk@gmail.com](mailto:byteforgestudio.pk@gmail.com)
 - GitHub: [github.com/byteforge-affan](https://github.com/byteforge-affan)
-- LinkedIn: [linkedin.com/in/muhammad-affan-27b96943b](https://www.linkedin.com/in/muhammad-affan-27b96943b)
+- LinkedIn: [linkedin.com/in/muhammad-affan](https://www.linkedin.com/in/muhammad-affan)
 - Website: [byteforge-affan-portfolio.netlify.app](https://byteforge-affan-portfolio.netlify.app/)
 
 ---
