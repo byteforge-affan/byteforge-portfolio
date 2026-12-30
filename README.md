@@ -40,27 +40,27 @@ runtime dependencies.
 
 ## Features
 
-- **Fully responsive** from small phones to large desktop screens. Layouts reflow rather than shrink, and the
+- **Responsive layouts** from small phones to large desktop screens. Layouts reflow rather than shrink, and the
   project mockups and skill map scale as one piece using container query units.
 - **Considered motion.** Different content enters in different ways (line wipes, scale-ins, side slides, staggers).
   Hover states react to the cursor on desktop and are skipped on touch devices.
 - **Reduced motion supported.** With `prefers-reduced-motion`, animations stop, content appears immediately, and
   the typing effect and skill-map cycling are turned off.
 - **Works without JavaScript for core content.** All page content is visible and readable if scripts fail to load. Interactive features (copy-to-clipboard, skill-map animation, mobile menu) require JavaScript, as does the screenshot-to-mockup fallback for the Paarees project mockup.
-- **Accessible.** Visible keyboard focus, skip link, descriptive link and button names, alt text, and text
+- **Accessibility-minded.** Visible keyboard focus, skip link, descriptive link and button names, alt text, and text
   contrast. The skill map is paired with a full written list.
-- **Fast.** Static files, no dependencies, and no layout-shifting assets.
+- **Lightweight.** Static files, no framework, no build step, and no runtime dependencies.
 - **Share-ready.** Page title, description, canonical link, and Open Graph tags are set.
 
 ## Projects featured
 
 | Project | Description | Links |
 | --- | --- | --- |
-| **Z&S Enterprises** | Corporate website for a packaging and printing company (HTML, CSS, JavaScript, responsive) | [Live](https://zandsenterprises.com/) / [Code](https://github.com/byteforge-affan/ZandS_Enterprises) |
-| **Paarees Luxury Scents** | Luxury fragrance brand website (HTML, CSS, Bootstrap) | [Live](https://paarees-luxury-scents.netlify.app/) / [Code](https://github.com/byteforge-affan/E-PROJECT-PAAREES-PERFUME-) |
-| **Jobix** | Role-based recruitment platform (PHP, MySQL, Bootstrap) | [Code](https://github.com/byteforge-affan/Jobix) |
+| **Z&S Enterprises** | Corporate website for a packaging and printing company (HTML, CSS, JavaScript, responsive) | [Live](https://zandsenterprises.com/) / [Code](https://github.com/byteforge-affan/zs-enterprises) |
+| **Paarees Luxury Scents** | Luxury fragrance brand website (HTML, CSS, Bootstrap) | [Live](https://paarees-luxury-scents.netlify.app/) / [Code](https://github.com/byteforge-affan/paarees-luxury-scents) |
+| **Jobix** | Role-based recruitment platform (PHP, MySQL, Bootstrap) | [Code](https://github.com/byteforge-affan/jobix) |
 | **Aurora** | Creative static website exploring atmosphere and visual rhythm | [Live](https://aurorasphere.netlify.app/) |
-| **Shopping Website** | Database-driven shopping website with a cart-style interface | [Code](https://github.com/byteforge-affan/Shopping-Website) |
+| **Arts Store** | Team-built online store project featuring a custom frontend and PHP backend | [Code](https://github.com/byteforge-affan/arts-store) |
 
 ## Services
 
@@ -121,7 +121,7 @@ repository root with no build command and `.` as the publish directory.
 
 ## Browser support
 
-Current versions of Chrome, Edge, Firefox, and Safari. The design uses modern CSS (container queries, `color-mix()`,
+Designed for modern versions of Chrome, Edge, Firefox, and Safari. Cross-browser testing has not been independently documented. The design uses modern CSS (container queries, `color-mix()`,
 individual transform properties) and degrades gracefully where a feature is unavailable.
 
 ## Contact
@@ -130,7 +130,7 @@ individual transform properties) and degrades gracefully where a feature is unav
 
 - Email: [byteforgestudio.pk@gmail.com](mailto:byteforgestudio.pk@gmail.com)
 - GitHub: [github.com/byteforge-affan](https://github.com/byteforge-affan)
-- LinkedIn: [linkedin.com/in/muhammad-affan](https://www.linkedin.com/in/muhammad-affan)
+- LinkedIn: [linkedin.com/in/muhammad-affan-27b96943b](https://www.linkedin.com/in/muhammad-affan-27b96943b)
 - Website: [byteforge-affan-portfolio.netlify.app](https://byteforge-affan-portfolio.netlify.app/)
 
 ---
